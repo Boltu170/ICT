@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Chart Practice – ICT Assessment 011</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap');
+
+:root {
+–aru: #003B5C;
+–accent: #00A9CE;
+–gold: #F0A500;
+–bg: #F4F7FA;
+–white: #ffffff;
+–text: #1a1a2e;
+–muted: #6b7280;
+–border: #dde3ec;
+–success: #10b981;
+–step-bg: #EAF6FB;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–bg);
+color: var(–text);
+min-height: 100vh;
+padding: 0 0 60px;
+}
+
+header {
+background: var(–aru);
+color: white;
+padding: 28px 40px 24px;
+display: flex;
+align-items: flex-start;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+.aru-badge {
+background: var(–accent);
+color: white;
+font-family: ‘Space Mono’, monospace;
+font-size: 11px;
+padding: 4px 10px;
+border-radius: 4px;
+letter-spacing: 1px;
+margin-bottom: 6px;
+display: inline-block;
+}
+
+header h1 {
+font-size: 1.6rem;
+font-weight: 600;
+line-height: 1.2;
+}
+
+header p {
+font-size: 0.9rem;
+opacity: 0.8;
+margin-top: 6px;
+}
+
+.tag {
+background: rgba(255,255,255,0.15);
+color: white;
+font-size: 0.75rem;
+padding: 3px 10px;
+border-radius: 20px;
+margin-top: 10px;
+display: inline-block;
+}
+
+main {
+max-width: 860px;
+margin: 0 auto;
+padding: 36px 24px 0;
+}
+
+.intro-box {
+background: white;
+border-left: 5px solid var(–accent);
+border-radius: 8px;
+padding: 22px 26px;
+margin-bottom: 32px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.intro-box h2 {
+font-size: 1rem;
+color: var(–aru);
+margin-bottom: 8px;
+font-family: ‘Space Mono’, monospace;
+font-size: 0.85rem;
+letter-spacing: 0.5px;
+}
+
+.intro-box p {
+font-size: 0.92rem;
+color: var(–muted);
+line-height: 1.6;
+}
+
+.skills-needed {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin-top: 14px;
+}
+
+.skill-chip {
+background: var(–step-bg);
+border: 1px solid var(–accent);
+color: var(–aru);
+font-size: 0.78rem;
+padding: 4px 12px;
+border-radius: 20px;
+font-weight: 600;
+}
+
+.skill-chip.gold {
+background: #FFF8E6;
+border-color: var(–gold);
+color: #7a5000;
+}
+
+/* Dataset section */
+.section-label {
+font-family: ‘Space Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 2px;
+color: var(–muted);
+text-transform: uppercase;
+margin-bottom: 10px;
+}
+
+.dataset-card {
+background: white;
+border-radius: 10px;
+padding: 24px;
+margin-bottom: 28px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.dataset-card h3 {
+font-size: 1rem;
+color: var(–aru);
+margin-bottom: 4px;
+}
+
+.dataset-card p.sub {
+font-size: 0.83rem;
+color: var(–muted);
+margin-bottom: 16px;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.88rem;
+}
+
+th {
+background: var(–aru);
+color: white;
+padding: 10px 14px;
+text-align: left;
+font-weight: 600;
+font-size: 0.82rem;
+}
+
+td {
+padding: 9px 14px;
+border-bottom: 1px solid var(–border);
+}
+
+tr:nth-child(even) td { background: #f9fafb; }
+tr:last-child td { border-bottom: none; }
+
+.note-inline {
+margin-top: 12px;
+font-size: 0.8rem;
+color: var(–muted);
+font-style: italic;
+}
+
+/* Steps */
+.steps-wrapper {
+display: flex;
+flex-direction: column;
+gap: 16px;
+margin-bottom: 28px;
+}
+
+.step-card {
+background: white;
+border-radius: 10px;
+padding: 0;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+overflow: hidden;
+transition: box-shadow 0.2s;
+}
+
+.step-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+.step-header {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 18px 24px;
+cursor: pointer;
+user-select: none;
+}
+
+.step-num {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+background: var(–aru);
+color: white;
+font-family: ‘Space Mono’, monospace;
+font-size: 0.85rem;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.step-num.gold { background: var(–gold); color: white; }
+
+.step-title {
+flex: 1;
+font-size: 0.95rem;
+font-weight: 600;
+}
+
+.step-marks {
+font-size: 0.75rem;
+color: var(–muted);
+background: var(–bg);
+padding: 3px 10px;
+border-radius: 20px;
+font-family: ‘Space Mono’, monospace;
+}
+
+.step-toggle {
+font-size: 1.2rem;
+color: var(–accent);
+transition: transform 0.2s;
+}
+
+.step-toggle.open { transform: rotate(180deg); }
+
+.step-body {
+display: none;
+padding: 0 24px 20px 76px;
+font-size: 0.88rem;
+line-height: 1.7;
+color: #374151;
+border-top: 1px solid var(–border);
+}
+
+.step-body.open { display: block; }
+
+.step-body ol {
+padding-left: 18px;
+margin-top: 12px;
+}
+
+.step-body ol li {
+margin-bottom: 8px;
+}
+
+.step-body .tip {
+background: var(–step-bg);
+border-left: 3px solid var(–accent);
+padding: 10px 14px;
+border-radius: 0 6px 6px 0;
+margin-top: 14px;
+font-size: 0.83rem;
+color: #1a4a6e;
+}
+
+.step-body .warn {
+background: #FFF8E6;
+border-left: 3px solid var(–gold);
+padding: 10px 14px;
+border-radius: 0 6px 6px 0;
+margin-top: 14px;
+font-size: 0.83rem;
+color: #7a5000;
+}
+
+kbd {
+background: #e5e7eb;
+border: 1px solid #d1d5db;
+border-radius: 4px;
+padding: 1px 6px;
+font-family: ‘Space Mono’, monospace;
+font-size: 0.78rem;
+}
+
+/* Checklist */
+.checklist-card {
+background: white;
+border-radius: 10px;
+padding: 24px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+margin-bottom: 28px;
+}
+
+.checklist-card h3 {
+font-size: 1rem;
+color: var(–aru);
+margin-bottom: 16px;
+}
+
+.check-item {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 10px 0;
+border-bottom: 1px solid var(–border);
+cursor: pointer;
+}
+
+.check-item:last-child { border-bottom: none; }
+
+.check-box {
+width: 20px;
+height: 20px;
+border: 2px solid var(–border);
+border-radius: 4px;
+flex-shrink: 0;
+margin-top: 1px;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.15s;
+}
+
+.check-box.checked {
+background: var(–success);
+border-color: var(–success);
+}
+
+.check-box.checked::after {
+content: ‘✓’;
+color: white;
+font-size: 12px;
+font-weight: bold;
+}
+
+.check-label {
+font-size: 0.88rem;
+color: var(–text);
+line-height: 1.4;
+}
+
+.check-label .pts {
+font-family: ‘Space Mono’, monospace;
+font-size: 0.72rem;
+color: var(–gold);
+background: #FFF8E6;
+border: 1px solid #f0c970;
+padding: 1px 7px;
+border-radius: 10px;
+margin-left: 8px;
+}
+
+.progress-bar-wrap {
+height: 8px;
+background: var(–border);
+border-radius: 10px;
+margin-top: 18px;
+overflow: hidden;
+}
+
+.progress-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–accent), var(–success));
+border-radius: 10px;
+transition: width 0.3s ease;
+}
+
+.progress-text {
+font-size: 0.78rem;
+color: var(–muted);
+margin-top: 6px;
+font-family: ‘Space Mono’, monospace;
+}
+
+.final-note {
+background: var(–aru);
+color: white;
+border-radius: 10px;
+padding: 22px 26px;
+font-size: 0.88rem;
+line-height: 1.6;
+}
+
+.final-note strong { color: var(–accent); }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="aru-badge">ARU COLLEGE · ICT · MOD008103</div>
+    <h1>Excel Chart Practice Exercise</h1>
+    <p>Assessment 011 — Preparation Task</p>
+    <span class="tag">📊 Chart · Title · Axes · Legend · Error Bars</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro-box">
+    <h2>🎯 WHAT THIS PRACTICE COVERS</h2>
+    <p>In your assessment you must create an Excel chart using data from your research — it needs a <strong>title, axis labels, values, a legend, and error bars</strong>. This exercise walks you through every one of those requirements using a ready-made dataset, so you know exactly what to do when it's your real data.</p>
+    <div class="skills-needed">
+      <span class="skill-chip">Chart Title</span>
+      <span class="skill-chip">Axis Labels</span>
+      <span class="skill-chip">Legend</span>
+      <span class="skill-chip gold">⭐ Error Bars</span>
+      <span class="skill-chip">Embed in Word</span>
+    </div>
+  </div>
+
+  <!-- Dataset -->
+
+  <p class="section-label">Step 0 — Your Practice Dataset</p>
+  <div class="dataset-card">
+    <h3>Global E-Commerce Revenue by Region (2019–2023)</h3>
+    <p class="sub">You will type this data into Excel. The "Margin ±" column is the error range you will use for error bars.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>North America ($bn)</th>
+          <th>Europe ($bn)</th>
+          <th>Asia-Pacific ($bn)</th>
+          <th>Margin ± ($bn)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2019</td><td>587</td><td>346</td><td>831</td><td>25</td></tr>
+        <tr><td>2020</td><td>795</td><td>465</td><td>1,165</td><td>38</td></tr>
+        <tr><td>2021</td><td>912</td><td>532</td><td>1,402</td><td>42</td></tr>
+        <tr><td>2022</td><td>1,034</td><td>598</td><td>1,680</td><td>51</td></tr>
+        <tr><td>2023</td><td>1,187</td><td>672</td><td>1,974</td><td>60</td></tr>
+      </tbody>
+    </table>
+    <p class="note-inline">📝 Source (practice only): Adapted from Statista / eMarketer estimates. For your real assessment, find and cite your own data.</p>
+  </div>
+
+  <!-- Steps -->
+
+  <p class="section-label">Steps — Click each to expand</p>
+  <div class="steps-wrapper">
+
+```
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num">1</div>
+    <div class="step-title">Enter the data into Excel</div>
+    <div class="step-marks">basics</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Open a new <strong>Excel workbook</strong>.</li>
+      <li>Click cell <kbd>A1</kbd> and type the column headings exactly as shown in the table above (Year, North America, Europe, Asia-Pacific, Margin ±).</li>
+      <li>Enter the five rows of data below the headings.</li>
+      <li>Widen the columns if needed — double-click the column divider in the header row.</li>
+      <li>Save the file as <strong>Practice_Chart.xlsx</strong>.</li>
+    </ol>
+    <div class="tip">💡 Tip: Type numbers without the $ or commas — just type 587, 795 etc. Format the cells as currency afterwards if you like (Home → Number → Currency).</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num">2</div>
+    <div class="step-title">Select data and insert a chart</div>
+    <div class="step-marks">chart creation</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Select cells <kbd>A1:D6</kbd> (Year + the three region columns — <em>not</em> the Margin column yet).</li>
+      <li>Go to <strong>Insert</strong> tab → <strong>Charts</strong> group → click <strong>Line</strong> → choose <em>Line with Markers</em>.</li>
+      <li>A chart will appear on your sheet. Click it to select it.</li>
+    </ol>
+    <div class="tip">💡 Why Line? Line charts are great for showing change over time and they support error bars well. A clustered column chart also works.</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num">3</div>
+    <div class="step-title">Add a chart title</div>
+    <div class="step-marks">required</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Click the chart to select it.</li>
+      <li>You should see a text box at the top saying <em>"Chart Title"</em> — click it once to select, then click again to edit.</li>
+      <li>Type: <strong>Global E-Commerce Revenue by Region (2019–2023)</strong></li>
+      <li>If there is no title box: go to <strong>Chart Design</strong> tab → <strong>Add Chart Element</strong> → <strong>Chart Title</strong> → <em>Above Chart</em>.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num">4</div>
+    <div class="step-title">Add axis labels (X and Y)</div>
+    <div class="step-marks">required</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Click the chart, then go to <strong>Chart Design</strong> → <strong>Add Chart Element</strong> → <strong>Axis Titles</strong>.</li>
+      <li>Click <em>Primary Horizontal</em> — a box appears at the bottom. Click it and type: <strong>Year</strong></li>
+      <li>Click <em>Primary Vertical</em> — a box appears on the left. Click it and type: <strong>Revenue ($ Billion)</strong></li>
+    </ol>
+    <div class="tip">💡 Axis labels tell the reader what the numbers actually mean. Without them, the chart loses marks.</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num">5</div>
+    <div class="step-title">Check the legend is showing</div>
+    <div class="step-marks">required</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>A legend showing North America, Europe, and Asia-Pacific should already be visible.</li>
+      <li>If it's missing: <strong>Chart Design</strong> → <strong>Add Chart Element</strong> → <strong>Legend</strong> → choose <em>Bottom</em> or <em>Right</em>.</li>
+      <li>Do <strong>not</strong> delete the legend — it's required for your assessment.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num gold">6</div>
+    <div class="step-title">Add Error Bars ⭐ (the tricky part!)</div>
+    <div class="step-marks">key skill</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Click on one of the data series lines in the chart (e.g. the Asia-Pacific line) to select it.</li>
+      <li>Go to <strong>Chart Design</strong> → <strong>Add Chart Element</strong> → <strong>Error Bars</strong> → click <em>More Error Bars Options…</em></li>
+      <li>A panel opens on the right. Under <strong>Error Amount</strong>, select <strong>Custom</strong> → click <em>Specify Value</em>.</li>
+      <li>In the <em>Positive Error Value</em> box: select the Margin ± cells in your spreadsheet (<kbd>E2:E6</kbd>).</li>
+      <li>In the <em>Negative Error Value</em> box: select the same range (<kbd>E2:E6</kbd>).</li>
+      <li>Click <strong>OK</strong>. You should now see vertical I-shaped bars on each data point.</li>
+      <li>Repeat for the other two series (Europe and North America).</li>
+    </ol>
+    <div class="warn">⚠️ Common mistake: students skip error bars entirely or use the default "standard error" without custom values. Your assessment requires you to link error bars to real data — always use Custom and point to your margin column.</div>
+    <div class="tip">💡 What do error bars mean? They show the uncertainty or variation in a measurement. In your real assessment, use ± values from your source (e.g. confidence intervals, survey margins, forecast ranges).</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num">7</div>
+    <div class="step-title">Add data labels (values)</div>
+    <div class="step-marks">required</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Right-click any data point on the chart → <em>Add Data Labels</em>.</li>
+      <li>Repeat for each series, or: <strong>Chart Design</strong> → <strong>Add Chart Element</strong> → <strong>Data Labels</strong> → <em>Above</em>.</li>
+      <li>If the labels look crowded, select them and reduce the font size (right-click → Format Data Labels → text size).</li>
+    </ol>
+    <div class="tip">💡 "Values" in the marking criteria means the actual numbers are visible on or near each data point — data labels do this.</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num">8</div>
+    <div class="step-title">Copy the chart into Word</div>
+    <div class="step-marks">final step</div>
+    <div class="step-toggle">▾</div>
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Click the chart border to select the whole chart.</li>
+      <li>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy.</li>
+      <li>Switch to your Word document and click where you want the chart.</li>
+      <li>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste.</li>
+      <li>In Word, right-click the chart → choose <em>Paste Special</em> if you want it as an image (simpler), or just paste normally to keep it linked to Excel.</li>
+      <li>Use the <strong>Insert Caption</strong> function in Word to label it: e.g. <em>Figure 1: Global E-Commerce Revenue by Region (2019–2023)</em></li>
+    </ol>
+    <div class="tip">💡 Remember: your Word assessment also needs captions and a Table of Figures. Practise adding the caption to your chart now!</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- Checklist -->
+
+  <p class="section-label">Self-Check — Tick each item when done</p>
+  <div class="checklist-card">
+    <h3>✅ Chart Completion Checklist</h3>
+
+```
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Data entered correctly in Excel (5 rows, 5 columns) <span class="pts">setup</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Chart created using the correct data range (A1:D6) <span class="pts">chart</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Chart has a descriptive title <span class="pts">required</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">X-axis labelled (Year) <span class="pts">required</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Y-axis labelled (Revenue $ Billion) <span class="pts">required</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Legend is visible showing all three regions <span class="pts">required</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Data labels (values) showing on each data point <span class="pts">required</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">⭐ Custom error bars added using the Margin ± column <span class="pts">key skill</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Chart copied into a Word document <span class="pts">final</span></div>
+</div>
+<div class="check-item" onclick="toggleCheck(this)">
+  <div class="check-box"></div>
+  <div class="check-label">Caption added to chart in Word using Insert Caption <span class="pts">bonus</span></div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+</div>
+<p class="progress-text" id="progressText">0 / 10 completed</p>
+```
+
+  </div>
+
+  <div class="final-note">
+    <strong>📌 For your real assessment:</strong> Replace this practice data with statistics you find in your own research on data analytics (e.g. retail sales figures, sports performance metrics, transport data). Make sure you cite the source of your numbers using <strong>Cite Them Right</strong> formatting — both in-text and in your reference list.
+  </div>
+
+</main>
+
+<script>
+  function toggleStep(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.step-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.classList.toggle('open', !isOpen);
+  }
+
+  function toggleCheck(item) {
+    const box = item.querySelector('.check-box');
+    box.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-box.checked').length;
+    const pct = Math.round((done / items.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = done + ' / ' + items.length + ' completed';
+  }
+</script>
+
+</body>
+</html>
